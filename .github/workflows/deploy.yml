@@ -48,7 +48,7 @@ jobs:
           
           🔗 [Commitni ko'rish](${{ env.COMMIT_URL }})
           
-          🔗 [Web Sayt](https://accounting-new.netlify.app/)
+          🔗 [Web Sayt](https://quadrix-accounting.netlify.app/)
           
           ✅ *Yangi kod GitHub repositoriyaga yuklandi\!*"
 
