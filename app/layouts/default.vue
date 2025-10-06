@@ -6,11 +6,15 @@ const confirmationStore = useConfirmationStore()
 
 const store = useStore()
 
-const links = [[{
-  label: 'Home',
-  icon: 'i-lucide-house',
-  to: '/'
-}, {
+  const links = [[{
+    label: 'Home',
+    icon: 'i-lucide-house',
+    to: '/'
+  }, {
+    label: 'Drivers',
+    icon: 'i-lucide-users',
+    to: '/drivers'
+  }, {
   label: 'Settings',
   to: '/settings',
   icon: 'i-lucide-settings',
