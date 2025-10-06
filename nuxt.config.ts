@@ -3,14 +3,59 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
-    '@vueuse/nuxt'
+    '@vueuse/nuxt',
+    '@pinia/nuxt'
   ],
+  ssr: false,
 
   devtools: {
     enabled: true
   },
 
+  app: {
+    head: {
+      title: 'Qaudrix',
+      htmlAttrs: {
+        lang: 'en'
+      },
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/logo-white.svg' }
+      ]
+    }
+  },
+
   css: ['~/assets/css/main.css'],
+
+  colorMode: {
+    preference: 'system',
+    fallback: 'light',
+    hid: 'nuxt-color-mode-script',
+    globalName: '__NUXT_COLOR_MODE__',
+    componentName: 'ColorScheme',
+    storage: 'localStorage',
+    storageKey: 'nuxt-color-mode'
+  },
+
+  ui: {
+    colorMode: true,
+    theme: {
+      colors: [
+        'primary',
+        'secondary',
+        'tertiary',
+        'info',
+        'success',
+        'warning',
+        'error'
+      ]
+    }
+  },
+
+  runtimeConfig: {
+    public: {
+      apiBase: 'https://demo.valk.uz'
+    }
+  },
 
   routeRules: {
     '/api/**': {
@@ -18,14 +63,5 @@ export default defineNuxtConfig({
     }
   },
 
-  compatibilityDate: '2024-07-11',
-
-  eslint: {
-    config: {
-      stylistic: {
-        commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
-    }
-  }
+  compatibilityDate: '2024-07-11'
 })
