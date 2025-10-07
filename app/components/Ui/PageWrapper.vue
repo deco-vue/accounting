@@ -1,15 +1,15 @@
 <script setup lang="ts">
 defineProps<{
-  title: string
+  title: string;
   navigation: {
-    title: string
-    to: string
-  }[]
-}>()
+    title: string;
+    to: string;
+  }[];
+}>();
 </script>
 
 <template>
-  <div class="page-wrapper">
+  <div class="page-wrapper h-screen overflow-y-auto">
     <div class="page-wrapper-header">
       <UiPageNavigation :items="navigation" />
     </div>
@@ -21,6 +21,6 @@ defineProps<{
 .page-wrapper {
   width: 100%;
   padding: 18px 50px;
-  background-color: #EFF3F6;
+  background-color: #eff3f6;
 }
 </style>
