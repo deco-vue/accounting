@@ -31,14 +31,14 @@ getDrivers();
           width="20"
           height="20"
           alt="search"
-        />
+        >
         <input
           v-model="search"
           placeholder="Search"
           type="text"
           class="w-full bg-transparent outline-none"
           @input="searchDrivers"
-        />
+        >
         <Icon
           v-if="search"
           name="i-lucide-x"
