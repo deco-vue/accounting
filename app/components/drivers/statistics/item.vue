@@ -1,10 +1,7 @@
 <script setup lang="ts">
+import type { DriverAnalyticsItem } from "~/types/drivers";
 defineProps<{
-  item: {
-    title: string;
-    value: string;
-    icon: string;
-  };
+  item: DriverAnalyticsItem;
 }>();
 </script>
 

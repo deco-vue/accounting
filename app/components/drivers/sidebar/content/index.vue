@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type { Driver } from "~/types/drivers";
 defineProps<{
-  drivers: any[];
+  drivers: Driver[];
   isLoading: boolean;
 }>();
 </script>

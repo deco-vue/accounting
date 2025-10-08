@@ -1,5 +1,13 @@
 <script setup lang="ts">
+const emit = defineEmits<{
+  resetFilters: [];
+}>();
 const isOpen = ref(false);
+
+const resetFilters = () => {
+  isOpen.value = false;
+  emit("resetFilters");
+};
 </script>
 
 <template>
@@ -20,6 +28,7 @@ const isOpen = ref(false);
       <span class="font-medium text-[#1F2937] text-sm">Filters</span>
       <Button
         class="text-[#01060F] flex items-center gap-1 cursor-pointer text-sm ml-auto"
+        @click="resetFilters"
       >
         <Icon name="i-lucide-refresh-cw" />
         <span>Reset</span>

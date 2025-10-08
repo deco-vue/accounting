@@ -1,19 +1,31 @@
 import { apiFetch } from "./useApi";
+import type {
+  Driver,
+  DriverAnalytics,
+  DriverFilter,
+  Subcomany,
+} from "~/types/drivers";
+import type { ApiResponse } from "~/types";
 
 export const useDrivers = () => {
-  const drivers = ref<any[]>([]);
+  const drivers = ref<Driver[]>([]);
 
-  const analytics = ref<any>({});
+  const analytics = ref<DriverAnalytics>({
+    total: 0,
+    by_type: [],
+    by_status: [],
+  });
   const isLoading = ref<boolean>(false);
+  const companies = ref<Subcomany[]>([]);
 
-  const getDrivers = async (filter: any = {}) => {
+  const getDrivers = async (filter: DriverFilter) => {
     try {
       isLoading.value = true;
-      const response = await apiFetch<any>(`/api/v1/drivers/`, {
+      const { data } = await apiFetch<ApiResponse<Driver>>(`/api/v1/drivers/`, {
         method: "GET",
         params: filter,
       });
-      drivers.value = [...drivers.value, ...response.data];
+      drivers.value = [...drivers.value, ...data];
     } catch (error) {
       console.error(error);
     } finally {
@@ -22,7 +34,15 @@ export const useDrivers = () => {
   };
 
   const getAnalytics = async () => {
-    analytics.value = await apiFetch<any>("/api/v1/driver-analytics/");
+    analytics.value = await apiFetch<DriverAnalytics>(
+      "/api/v1/driver-analytics/"
+    );
+  };
+
+  const getCompanies = async () => {
+    const { data } =
+      await apiFetch<ApiResponse<Subcomany>>(`/api/v1/subcompany/`);
+    companies.value = data;
   };
 
   return {
@@ -31,5 +51,7 @@ export const useDrivers = () => {
     isLoading,
     analytics,
     getAnalytics,
+    companies,
+    getCompanies,
   };
 };

@@ -4,30 +4,31 @@ import DriversIcon from "~/assets/images/drivers/truck-icon.svg";
 import OperatorsIcon from "~/assets/images/drivers/operators-icon.svg";
 import OwnerDriversIcon from "~/assets/images/drivers/owner-drivers.svg";
 import AvailableIcon from "~/assets/images/drivers/available-icon.svg";
+import type { DriverAnalyticsItem } from "~/types/drivers";
 
 const { analytics, getAnalytics } = useDrivers();
 
-const items = computed(() => {
+const items = computed<DriverAnalyticsItem[]>(() => {
   if (!analytics.value.total) return [];
   return [
     {
+      value: String(analytics.value.total || 0),
       title: "Total Drivers",
-      value: analytics.value.total,
       icon: DriversIcon,
     },
     {
+      value: String(analytics.value.by_type[1]?.count || 0),
       title: "Owner Operators",
-      value: analytics.value.by_type[1].count,
       icon: OperatorsIcon,
     },
     {
+      value: String(analytics.value.by_type[0]?.count || 0),
       title: "Company Drivers",
-      value: analytics.value.by_type[0].count,
       icon: OwnerDriversIcon,
     },
     {
+      value: String(analytics.value.by_status[0]?.count || 0),
       title: "Available",
-      value: analytics.value.by_status[0].count,
       icon: AvailableIcon,
     },
   ];
