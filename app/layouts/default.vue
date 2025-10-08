@@ -6,15 +6,34 @@ const confirmationStore = useConfirmationStore()
 
 const store = useStore()
 
-const links = [[{
-  label: 'Home',
-  icon: 'i-lucide-house',
-  to: '/'
-}, {
+  const links = [[{
+    label: 'Home',
+    icon: 'i-lucide-house',
+    to: '/'
+  }, {
+    label: 'Drivers',
+    icon: 'i-lucide-users',
+    to: '/drivers'
+  },{
+    label: 'Invoices',
+    icon: 'i-lucide-folder',
+    children: [{
+      label: 'Invoice Batches',
+      to: '/invoice-batches',
+      icon: 'i-lucide-file'
+    },{
+      label: 'All Invoices',
+      to: '/invoices',
+      icon: 'i-lucide-file'
+    },{
+      label: 'Collections',
+      to: '/collections',
+      icon: 'i-lucide-file'
+    }]
+  }, {
   label: 'Settings',
   to: '/settings',
   icon: 'i-lucide-settings',
-  defaultOpen: false,
   type: 'trigger',
   children: [{
     label: 'General',
